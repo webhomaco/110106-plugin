@@ -1,0 +1,24 @@
+on: push
+name: 🚀 FTP_110106_181058_Deploy website on push
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🚚 Get latest code
+      uses: actions/checkout@v3
+
+    - name: 📂 Sync files
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      with:
+        server-dir: /
+        server: 181058.homaworkshop.ir
+        username: 110106@181058.homaworkshop.ir
+        password: ${{ secrets.FTP_110106_181058 }}
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/.github*/**
+          **/node_modules/**
+          **/local/vendor/**
+          fileToExclude.txt
